@@ -1,0 +1,209 @@
+:root {
+    --primary: #2c3e50;
+    --teal: #4a9b9b;
+    --accent: #164c4d;
+    --cream: #faf7f2;
+    --border: #e2e8f0;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--primary);
+    font: 1rem/1.6 'Work Sans', sans-serif;
+}
+
+h1, h2, h3 {
+    margin: 0;
+    font: 700 2.8rem/1.1 'Crimson Pro', Georgia, serif;
+    text-wrap: balance;
+}
+
+h2 { text-align: center; }
+h3 { font-size: 1.65rem; }
+p { margin: 0; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+
+svg {
+    width: 1.35em;
+    height: 1.35em;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.wrap {
+    width: min(1160px, 100% - 40px);
+    margin-inline: auto;
+}
+
+header { background: white; }
+
+nav, .brand, .date {
+    display: flex;
+    align-items: center;
+}
+
+nav {
+    padding-block: 16px;
+    gap: 30px;
+}
+
+nav a { font-weight: 500; text-decoration: none; }
+nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.brand { margin-right: auto; gap: 10px; font-size: 1.2rem; font-weight: 600; }
+
+/* The same navy-to-teal gradient as the Foundation homepage. */
+.hero {
+    color: white;
+    background: linear-gradient(135deg, var(--primary), var(--teal));
+}
+
+.hero-layout {
+    display: grid;
+    grid-template-columns: 1.24fr 1fr;
+    align-items: center;
+    gap: clamp(32px, 5vw, 80px);
+    padding-block: clamp(48px, 5vw, 80px);
+}
+
+.date { flex-wrap: wrap; gap: 10px; font-weight: 500; }
+.date span { border-left: 1px solid #ffffff85; padding-left: 16px; margin-left: 6px; }
+
+h1 {
+    font-size: clamp(3rem, 4.55vw, 3.8rem);
+    line-height: 1.02;
+    margin: 20px 0;
+}
+
+.intro { max-width: 52ch; font-size: 1.125rem; }
+
+.register {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 26px;
+    padding: 14px 26px;
+    border-radius: 6px;
+    background: var(--primary);
+    color: white;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 4px 12px #164c4d30;
+}
+
+.register span { font: 1.3em/1 sans-serif; }
+.register[href]:hover { background: var(--accent); }
+.register:focus-visible { outline-color: var(--primary); }
+.register[aria-disabled] { cursor: not-allowed; }
+.hero .register { color: var(--accent); background: white; }
+.hero .register[href]:hover { background: var(--cream); }
+.hero .register:focus-visible { outline-color: white; }
+.note { margin-top: 12px; font-size: 0.92rem; }
+
+/* Schedule card in the hero. */
+.schedule {
+    padding: clamp(22px, 2.5vw, 34px);
+    border-radius: 16px;
+    color: var(--primary);
+    background: white;
+    box-shadow: 0 12px 32px #10243530;
+}
+
+.schedule h2 { font-size: 1.9rem; text-align: left; }
+.schedule h2 + p { margin-top: 6px; color: #526575; font-size: 0.95rem; }
+.schedule ol { list-style: none; margin: 18px 0 0; padding: 0; }
+.schedule li, .office-hours {
+    display: grid;
+    grid-template-columns: 3.6rem 1fr;
+    gap: 12px;
+    align-items: baseline;
+}
+.schedule li { padding: 13px 0; border-top: 1px solid var(--border); }
+.schedule strong { font-weight: 600; }
+.schedule li time { color: var(--accent); font-weight: 600; font-variant-numeric: tabular-nums; }
+.schedule .break { padding: 8px 0; color: #526575; font-size: 0.92rem; }
+.schedule .break time { color: inherit; font-weight: 500; }
+.office-hours { margin-top: 6px; padding: 14px 16px; border-radius: 8px; background: #e6f0f0; }
+.office-hours time { color: var(--accent); font-weight: 600; }
+
+#workshop { padding: 54px 0; }
+.activities {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 36px 64px;
+    margin-top: 32px;
+    padding: 40px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px #0000000d;
+}
+
+article { display: grid; grid-template-columns: auto 1fr; align-content: start; gap: 9px 18px; }
+article svg { color: var(--accent); width: 28px; height: 28px; }
+article p { grid-column: 2; }
+
+#questions { width: min(800px, 100% - 40px); margin: auto; scroll-margin-top: 32px; }
+#questions h2 { margin-bottom: 24px; }
+details { border-top: 1px solid #ccd5d6; }
+details:last-child { border-bottom: 1px solid #ccd5d6; }
+summary { font-size: 1.1rem; font-weight: 600; cursor: pointer; padding: 18px 0; }
+summary:hover { color: var(--accent); }
+details p { margin: 0 0 18px; }
+.closing { padding: 60px 20px; text-align: center; }
+.closing p { margin: 14px auto 0; text-wrap: balance; }
+.notify { padding: 44px 20px; text-align: center; background: white; }
+.notify h2 { font-size: 2rem; }
+.notify p { margin: 12px auto 18px; text-wrap: balance; }
+.notify a {
+    display: inline-block;
+    padding: 12px 24px;
+    border: 2px solid var(--accent);
+    border-radius: 6px;
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: none;
+}
+.notify a:hover { background: var(--accent); color: white; }
+.notify a:focus-visible { outline-color: var(--accent); }
+footer { background: var(--accent); color: white; text-align: center; padding: 36px 20px; font-size: 0.95rem; }
+footer p { margin-bottom: 10px; }
+footer a { margin: 0 5px; }
+
+@media (max-width: 900px) {
+    .hero-layout { grid-template-columns: 1fr; max-width: 620px; }
+    .activities { grid-template-columns: 1fr; gap: 28px; }
+}
+
+@media (max-width: 650px) {
+    nav { padding: 8px 0; gap: 10px; }
+    nav a[href="#workshop"] { display: none; }
+    .brand { font-size: 1rem; gap: 4px; line-height: 1.2; }
+    .brand img { width: 46px; height: 46px; }
+    .hero-layout { padding-block: 36px; }
+    .date { font-size: 0.86rem; gap: 6px; }
+    .date span { padding-left: 8px; margin-left: 2px; }
+    h1 { font-size: clamp(2.2rem, 9vw, 3rem); margin: 16px 0; }
+    h2 { font-size: 2.1rem; }
+    h3 { font-size: 1.4rem; }
+    .intro, summary { font-size: 1rem; }
+    .register { padding-inline: 12px; width: 100%; }
+    .note { text-align: center; text-wrap: balance; font-size: 0.86rem; }
+    .schedule { padding: 22px 18px; }
+    .schedule h2 { font-size: 1.6rem; }
+    #workshop, .closing { padding-block: 36px; }
+    .activities { padding: 24px 18px; margin-top: 22px; }
+    article { gap: 10px; }
+    article p { grid-column: 1 / -1; }
+    article svg { width: 23px; height: 23px; }
+}
+
+@media (max-width: 355px) {
+    .date span { flex-basis: 100%; margin-left: 25px; padding: 0; border: none; }
+}
