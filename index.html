@@ -143,6 +143,9 @@
             }
         }
 
+        /* Keep section headings clear of the sticky navigation. */
+        #about, #projects, #team { scroll-margin-top: 24px; }
+
         /* Hero Section */
         .hero {
             background: linear-gradient(135deg, var(--primary) 0%, var(--teal) 100%);
@@ -1375,6 +1378,11 @@
             const navLinks = document.getElementById('navLinks');
             navLinks.classList.toggle('active');
         }
+
+        // Close the phone menu after a choice so it doesn't cover the section.
+        document.getElementById('navLinks').addEventListener('click', function (event) {
+            if (event.target.closest('a')) this.classList.remove('active');
+        });
     </script>
 
 </body>
