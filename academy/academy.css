@@ -161,17 +161,46 @@ details p { margin: 0 0 18px; }
 .notify { padding: 44px 20px; text-align: center; background: white; }
 .notify h2 { font-size: 2rem; }
 .notify p { margin: 12px auto 18px; text-wrap: balance; }
-.notify a {
-    display: inline-block;
-    padding: 12px 24px;
+.signup { max-width: 480px; margin-inline: auto; text-align: left; }
+.signup label { display: block; margin-bottom: 6px; font-weight: 600; }
+.signup-row { display: flex; gap: 10px; }
+.signup input, .signup button {
+    padding: 12px 16px;
     border: 2px solid var(--accent);
     border-radius: 6px;
-    color: var(--accent);
-    font-weight: 600;
-    text-decoration: none;
+    font: inherit;
 }
-.notify a:hover { background: var(--accent); color: white; }
-.notify a:focus-visible { outline-color: var(--accent); }
+.signup input[type="email"] { flex: 1; min-width: 0; background: white; color: var(--primary); }
+.signup button { background: var(--accent); color: white; font-weight: 600; cursor: pointer; }
+.signup button:hover { background: var(--primary); border-color: var(--primary); }
+.signup button:disabled { opacity: 0.65; cursor: default; }
+.signup :focus-visible { outline-color: var(--accent); }
+.notify .signup-status { max-width: 480px; margin: 14px auto 0; overflow-wrap: anywhere; }
+.signup-status[data-state] {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 18px;
+    border: 2px solid;
+    border-radius: 8px;
+    font-weight: 600;
+    text-align: left;
+}
+.signup-status[data-state="success"] { background: #e6f0f0; color: var(--accent); }
+.signup-status[data-state="error"] { background: #fdf0ee; color: #8c1d18; }
+.signup-status[data-state]::before {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border: 2px solid;
+    border-radius: 50%;
+    font: 700 1.1rem/1 sans-serif;
+}
+/* The empty text after the slash keeps screen readers from reading the icon. */
+.signup-status[data-state="success"]::before { content: "✓"; content: "✓" / ""; }
+.signup-status[data-state="error"]::before { content: "!"; content: "!" / ""; }
 footer { background: var(--accent); color: white; text-align: center; padding: 36px 20px; font-size: 0.95rem; }
 footer p { margin-bottom: 10px; }
 footer a { margin: 0 5px; }
@@ -198,6 +227,7 @@ footer a { margin: 0 5px; }
     .schedule { padding: 22px 18px; }
     .schedule h2 { font-size: 1.6rem; }
     #workshop, .closing { padding-block: 36px; }
+    .signup-row { flex-direction: column; }
     .activities { padding: 24px 18px; margin-top: 22px; }
     article { gap: 10px; }
     article p { grid-column: 1 / -1; }

@@ -12,7 +12,7 @@
     <meta property="og:description" content="Build an AI tool for your nonprofit in one day. A free online workshop from the Benevolent Bandwidth Foundation.">
     <meta property="og:image" content="https://benevolentbandwidth.org/logo.PNG">
     <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;700&amp;family=Work+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="academy.css">
+    <link rel="stylesheet" href="academy.css?v=2">
 </head>
 <body>
     <header>
@@ -38,7 +38,7 @@
                     <h1>Build an AI tool for your nonprofit in one day</h1>
                     <p class="intro">Bring a task you do every month, like writing a board report. In one afternoon, you’ll learn to write better prompts, build a simple tool, turn data into a dashboard and automate a task.</p>
                     <a class="register" aria-disabled="true">Register free on Eventbrite <span aria-hidden="true">↗</span></a>
-                    <p class="note">For nonprofit members. No coding experience needed.</p>
+                    <p class="note">For nonprofit staff and affiliates. No coding experience needed.</p>
                 </div>
 
                 <aside class="schedule" aria-labelledby="schedule-title">
@@ -90,7 +90,7 @@
             </details>
             <details>
                 <summary>Who is this academy for?</summary>
-                <p>This academy is for nonprofit members and leaders only, so every attendee must name a nonprofit they belong to.</p>
+                <p>This academy is for nonprofit staff, leaders and affiliates, including consultants who work directly with nonprofits. Every attendee must name the nonprofit they work with.</p>
             </details>
             <details>
                 <summary>Do I need previous AI or coding experience?</summary>
@@ -139,7 +139,16 @@
         <section class="notify" aria-labelledby="notify-title">
             <h2 id="notify-title">Can’t make it on January&nbsp;30?</h2>
             <p>Join our email list and we’ll let you know when future Academy dates are announced.</p>
-            <a href="mailto:kirill@benevolentbandwidth.org?subject=Add%20me%20to%20the%20AI%20Academy%20email%20list&amp;body=Please%20let%20me%20know%20about%20future%20AI%20Academy%20dates.">Email us to join the list</a>
+            <form class="signup" action="https://script.google.com/macros/s/AKfycbzV-A1dLTzRFA_bBIky4Y3GV2VlNqAyDs6ZD82uw1l3VJ46hWyEfLbCzu74WdDO8MuL/exec" method="POST">
+                <!-- Spam trap: people never see this field, bots fill it in. -->
+                <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
+                <label for="signup-email">Email address</label>
+                <div class="signup-row">
+                    <input id="signup-email" type="email" name="email" autocomplete="email" pattern="[^\s@]+@[^\s@]+\.[^\s@]+" title="Enter a full email address, like name@example.org" required>
+                    <button type="submit">Join the email list</button>
+                </div>
+            </form>
+            <p class="signup-status" role="status"></p>
         </section>
     </main>
 
@@ -160,6 +169,34 @@
                 link.removeAttribute('aria-disabled');
             }
         }
+
+        // A Google Apps Script adds each signup to our Google Sheet and emails us. It sends nothing to the subscriber.
+        const signup = document.querySelector('.signup');
+        const signupStatus = document.querySelector('.signup-status');
+        signup.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            const button = signup.querySelector('button');
+            button.disabled = true;
+            delete signupStatus.dataset.state;
+            signupStatus.textContent = 'Sending…';
+            try {
+                const response = await fetch(signup.action, {
+                    method: 'POST',
+                    body: new URLSearchParams(new FormData(signup))
+                });
+                const result = await response.json();
+                // The script answers 200 even when it rejects a signup, so check its result too.
+                if (!response.ok || !result.success) throw new Error(result.message);
+                signup.hidden = true;
+                signupStatus.dataset.state = 'success';
+                signupStatus.textContent = 'You’re on the list. We’ll email you when future Academy dates are announced.';
+            } catch (error) {
+                console.error('Signup failed:', error);
+                signupStatus.dataset.state = 'error';
+                signupStatus.textContent = 'We couldn’t add you to the list. Please try again, or email kirill@benevolentbandwidth.org.';
+                button.disabled = false;
+            }
+        });
     </script>
 </body>
 </html>
