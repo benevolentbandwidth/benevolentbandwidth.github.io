@@ -107,6 +107,15 @@ h1 {
 .hero .register:focus-visible { outline-color: white; }
 .note { margin-top: 12px; font-size: 0.92rem; }
 
+/* Sold-out message and waitlist form in the hero. */
+.waitlist { max-width: 540px; margin-top: 28px; scroll-margin-top: 32px; }
+.waitlist h2 { font-size: 2.2rem; text-align: left; }
+.waitlist h2 + p { margin: 8px 0 16px; font-size: 1.125rem; }
+.waitlist .signup { max-width: none; margin: 0; }
+.waitlist .signup input[type="email"] { border-color: white; }
+.waitlist .signup :focus-visible { outline-color: white; }
+.waitlist .signup-status:not(:empty) { margin-top: 14px; }
+
 /* Schedule card in the hero. */
 .schedule {
     padding: clamp(22px, 2.5vw, 34px);
